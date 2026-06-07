@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>WA Rotator</title>
+</head>
+<body>
+
+<script>
+const numbers = [
+    "60105332502",
+    "60107849217",
+    "60196304577",
+    "601137602747"
+];
+
+let current = localStorage.getItem("wa_rotator") || 0;
+current = parseInt(current);
+
+const selected = numbers[current];
+
+current = (current + 1) % numbers.length;
+localStorage.setItem("wa_rotator", current);
+
+window.location.replace(
+    "https://wa.me/" + selected +
+    "?text=Assalamualaikum%20saya%20ingin%20bertanya"
+);
+</script>
+
+</body>
+</html>
