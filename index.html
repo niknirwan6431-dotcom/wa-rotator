@@ -1,11 +1,12 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>WA Rotator</title>
+    <title>WhatsApp Rotator</title>
 </head>
 <body>
 
 <script>
+
 const numbers = [
     "60105332502",
     "60107849217",
@@ -13,18 +14,44 @@ const numbers = [
     "601137602747"
 ];
 
-let current = localStorage.getItem("wa_rotator") || 0;
+function getIndex(){
+
+try {
+let current = localStorage.getItem("wa_rotator");
+
+if(current === null){
+current = 0;
+} else {
 current = parseInt(current);
+}
+
+return current;
+
+} catch(e){
+return Math.floor(Math.random() * numbers.length);
+}
+
+}
+
+let current = getIndex();
 
 const selected = numbers[current];
 
-current = (current + 1) % numbers.length;
-localStorage.setItem("wa_rotator", current);
+let next = (current + 1) % numbers.length;
+
+try {
+localStorage.setItem("wa_rotator", next);
+} catch(e){}
+
+setTimeout(()=>{
 
 window.location.replace(
-    "https://wa.me/" + selected +
-    "?text=Saya%20berminat%20dengan%20promo%20SK%20Magic%20RM17%20ni%21"
+"https://wa.me/" + selected +
+"?text=Saya%20berminat%20dengan%20promo%20SK%20Magic%20RM17"
 );
+
+}, 500);
+
 </script>
 
 </body>
